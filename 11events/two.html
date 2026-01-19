@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>Chai aur Code</h1>
+    <button id="stop">Stop</button>
+</body>
+<script>
+    //the below will directly execute the functions 
+    // setTimeout(function() {
+    //         console.log("hitesh")
+    //     }, 2000) //calls a api
+    // setInterval(function() {
+    //     console.log("interval")
+    // }, 2000)
+
+    const sayBhu = function() {
+        console.log('BHuvaneshwari')
+    }
+    const changeText = function() {
+        document.querySelector('h1').innerHTML = "best JS series"
+
+    }
+    const changeMe = setTimeout(changeText, 2000) //just giving reference of function
+    document.getElementById('stop').addEventListener('click', function(e) {
+        console.log('stopped the event')
+        clearTimeout(changeMe)
+    })
+</script>
+
+
+</html>

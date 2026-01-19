@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML events</title>
+</head>
+
+<body style="background-color: black;color: aliceblue;">
+    <h2>Amazing Artworks</h2>
+    <ul id="images">
+        <li><img width="200px" id="1" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjXJPvl_wmQTYhfq7vMn72Ri4_jCVG3DRmYQ&s" alt="photoshop"></li>
+        <li><img width="200px" id="2" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLdTawEHRGnUszjQauFZNbqv0PH_Ww-g_G4Q&s" alt=""></li>
+        <li><img width="200px" id="3" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT9ZvyqBhqBsXGJvIkZ2nMhAgzRQ_xtRQ8ITQ&s" alt=""></li>
+        <li><img width="200px" id="4" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxnn8hvyqABFX-U07E0dIjpN9gYrpH6loUDw&s" alt=""></li>
+        <li><img width="200px" id="5" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSmzAFKja2ZArwsIPpUes92GQKxDt8qb8UFMQ&s" alt=""></li>
+        <li><a id='google' style="color: aliceblue;" href="https://google.com">Googlel</a></li>
+    </ul>
+</body>
+
+<script>
+    // document.getElementById('1').onclick = function() {
+    //     alert('katakali')
+    // }
+
+    //best approach
+    // document.getElementById('1').addEventListener('click', function(e) {
+    //         alert('katak clicked')
+    //     }, false) //false is default
+    //attachEvent
+    //jQuery-on event listener
+
+    //types of events
+    //timestamps can be come from pointer event from console
+    //defaultPrevented 
+    //target,toElement,scrElement,currentTarget
+    //clientX ,clientY ,screenX,screen Y
+    //altKey , ctrlKey,shiftKey,keyCode
+
+    // document.getElementById('images').addEventListener('click', function(e) {
+    //     console.log("clicked inside ul")
+    // }, false)
+    // document.getElementById('3').addEventListener('click', function(e) {
+    //         console.log("Two Indian Women")
+    //         e.stopPropagation()
+    //     }, false)
+    //     //(3rd parameter is false)bubbling  propagation: when clicked the 3rd imgae fist botton i.e image is clicked ->then li-> then ul is clicked
+    //     //(if true) Capturing mode first ul is captured then image
+
+    document.getElementById('google').addEventListener('click', function(e) {
+
+        e.preventDefault()
+        e.stopPropagation()
+        console.log('google clicked')
+    })
+
+    //its aproject : when click a image . it will be removed
+
+    document.querySelector('#images').addEventListener('click', function(e) {
+        console.log(e.target) //actual img
+        console.log(e.target.parentNode)
+        console.log(e.target.tagName)
+        if (e.target.tagName === 'IMG') {
+            let removeIt = e.target.parentNode
+            removeIt.remove()
+                // removeIt.parentNode.removeChild(removeIt)
+        }
+
+    })
+</script>
+
+</html>

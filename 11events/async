@@ -1,0 +1,20 @@
+//ASYNC CODE
+//Javascript ->synchrous(code is executed one by one),Single threaded (slow)
+//single js is not seen anywhere , it si found in some runtime environment
+
+//Execution context(Global Execution Context,Functional Execution Context)
+//1)environement made by Js engine inorder to execute any js program
+//2)think of it as a big box -> memory and code are parts
+//3)Memory creation phase:all the variables and functions are stored in key:value format ; var a;
+//4)code execution phase:code is executed  line by line by accessing elements from memory;a=10;
+
+// Blocking code     vs   Non-Blocking Code
+//  block flow of         don't block execution
+//   program
+//Read file sync          Read file Async
+
+//event loop (4:00  hrs in one shot by chai aur code )
+//JsEngine = memoryHeap + callStack
+//WebAPI is in browser - access to DOM API like set timeout , set interval  time is stored in RegisterCAllBAck -> task queue added to call stack
+//fetch()->promise queue/high Priority Queue  
+//envirement is NodeAPI - no access to DOM

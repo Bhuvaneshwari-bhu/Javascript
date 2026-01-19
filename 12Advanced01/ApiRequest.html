@@ -1,0 +1,46 @@
+<!-- XMLhttpRequest-Ajax programming -old ,we have ready states here 0-unsent,1-opened,2-headers_received,3-loading,4-done -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body style="background-color: darkslategrey;color: aliceblue;">
+    <button>get card</button>
+
+</body>
+<script>
+    const reqURL = 'https://api.github.com/users/Bhuvaneshwari-Bhu'
+    const xhr = new XMLHttpRequest()
+    xhr.open('GET', reqURL)
+    xhr.onreadystatechange = function() {
+        console.log(xhr.readyState);
+        if (xhr.readyState == 4) {
+            const data = JSON.parse(this.responseText) //covert it to json format.
+            console.log(data)
+            console.log(data.followers)
+            let div = document.createElement('div')
+            document.querySelector('button').addEventListener('click', (e) => {
+                div.innerHTML = `
+         <img src="${data.avatar_url}" alt="">
+         </br>
+         <h2>followers:${data.followers}</h2>
+        `
+            })
+            div.style.backgroundColor = 'white'
+            div.style.color = 'black'
+            document.body.append(div)
+
+        }
+    }
+    xhr.send() //now called
+
+    console.log('here')
+</script>
+
+</html>
+
+<!-- Notes:1)console , document are not part of JSON  2)console is a browsers dev tool  3)node.js is implementation of v8 , core language of v8 engine is c++  3) console is a part of runtime  -->
